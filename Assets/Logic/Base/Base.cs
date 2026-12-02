@@ -20,7 +20,21 @@ public class Base : MonoBehaviour
         _scanner.Scanning(transform);
     }
 
-    private void OnCollisionEnter(Collision other)
+    //private void OnCollisionEnter(Collision other)
+    //{
+    //    if (other.gameObject.TryGetComponent(out Unit unit) == false)
+    //    {
+    //        return;
+    //    }
+
+    //    if (unit.HasResource() == true)
+    //    {
+    //        BaseStats.AddResource();
+    //        unit.Drop();
+    //    }
+    //}
+
+    private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.TryGetComponent(out Unit unit) == false)
         {

@@ -24,6 +24,12 @@ public class Unit : MonoBehaviour
 
     private void Update()
     {
+        if (_targetToMove == transform.position)
+        {
+            _rigidbody.linearVelocity = Vector3.zero;
+            return;
+        }
+
         _mover.Move(_targetToMove, _moveSpeed, _rigidbody);
     }
 

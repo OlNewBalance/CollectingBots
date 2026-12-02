@@ -20,7 +20,7 @@ public class UnitManager
         foreach (Unit unit in _units)
         {
             if (unit.IsWorked)
-                continue; // занятый юнит не мешает свободным
+                continue;
 
             foreach (Resource resource in scanner.FoundResorces)
             {
@@ -30,7 +30,7 @@ public class UnitManager
                 resource.TryReserve();
                 unit.StartWork();
                 unit.SetTarget(resource.transform.position);
-                break; // один юнит берёт один ресурс
+                break;
             }
         }
     }

@@ -19,5 +19,6 @@ public class Mover
         Vector3 velocity = direction.normalized * speed;
         velocity.y = rigidbody.linearVelocity.y;
         rigidbody.linearVelocity = velocity;
+        rigidbody.constraints = RigidbodyConstraints.FreezeRotationY;
     }
 }
