@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -6,20 +7,30 @@ using Object = UnityEngine.Object;
 public class PoolOfResources
 {
     [SerializeField] private Resource _resourcePrefab;
-    [SerializeField] private int _size = 10;
 
-    public Resource[] Resources { get; private set; }
+    private List<Resource> _resources = new List<Resource>();
+    private Dictionary<Collider, Resource> _resourcesByCollider = new Dictionary<Collider, Resource>();
 
-    public void Create()
+    public Resource Get()
     {
-        Resources = new Resource[_size];
-
-        for (int i = 0; i < Resources.Length; i++)
+        foreach (Resource resource in _resources)
         {
-            Resources[i] = Object.Instantiate(_resourcePrefab);
+            if (resource.IsInactive)
+                return resource;
         }
+
+        return Create();
     }
 
-    public Resource Get(int index) =>
-        Resources[index];
+    private Resource Create()
+    {
+        Resource resource = Object.Instantiate(_resourcePrefab);
+
+        _resources.Add(resource);
+        _resourcesByCollider.Add(resource.Collider, resource);
+
+        return resource;
+    }
+
+    public Resource GetByCollider(Collider collider) => _resourcesByCollider[collider];
 }

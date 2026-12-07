@@ -4,14 +4,13 @@ using UnityEngine;
 [Serializable]
 public class UnitManager
 {
-    [SerializeField] private float _unitMoveSpeed;
     [SerializeField] private Unit[] _units;
 
     public void Init(Vector3 baseCoordinates)
     {
         foreach (var unit in _units)
         {
-            unit.Init(baseCoordinates, _unitMoveSpeed);
+            unit.Init(baseCoordinates);
         }
     }
 
@@ -22,7 +21,7 @@ public class UnitManager
             if (unit.IsWorked)
                 continue;
 
-            foreach (Resource resource in scanner.FoundResorces)
+            foreach (Resource resource in scanner.FoundResources)
             {
                 if (resource.TryReserve() == false)
                     continue;

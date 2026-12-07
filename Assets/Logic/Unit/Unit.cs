@@ -4,9 +4,8 @@ using UnityEngine;
 public class Unit : MonoBehaviour
 {
     [SerializeField] private Transform _holdPoint;
+    [SerializeField] private Mover _mover;
 
-    private float _moveSpeed;
-    private Mover _mover;
     private Rigidbody _rigidbody;
     private Resource _carriedResource;
     private Vector3 _targetToMove;
@@ -16,8 +15,9 @@ public class Unit : MonoBehaviour
 
     private void Awake()
     {
-        _mover = new Mover();
         _rigidbody = GetComponent<Rigidbody>();
+
+        _mover.Init(_rigidbody);
 
         _targetToMove = transform.position;
     }
@@ -30,7 +30,7 @@ public class Unit : MonoBehaviour
             return;
         }
 
-        _mover.Move(_targetToMove, _moveSpeed, _rigidbody);
+        _mover.Move(_targetToMove);
     }
 
     private void OnCollisionEnter(Collision other)
@@ -48,10 +48,9 @@ public class Unit : MonoBehaviour
         }
     }
 
-    public void Init(Vector3 baseCoordinates, float moveSpeed)
+    public void Init(Vector3 baseCoordinates)
     {
         _baseCoordinates = baseCoordinates;
-        _moveSpeed = moveSpeed;
     }
 
     public void SetTarget(Vector3 target) =>

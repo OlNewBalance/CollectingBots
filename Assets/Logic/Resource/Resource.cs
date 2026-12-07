@@ -2,29 +2,27 @@ using UnityEngine;
 
 public class Resource : MonoBehaviour
 {
-    private enum State { Inactive, Free, Reserved, Carried }
+    private enum State 
+    { 
+        Inactive,
+        Free,
+        Reserved,
+        Carried
+    }
 
     [SerializeField] private Collider _collider;
 
     private State _state;
 
+    public Collider Collider => _collider;
     public bool IsCarried => _state == State.Carried;
-
     public bool IsInactive => _state == State.Inactive;
 
-    public void Awake()
+    private void Awake()
     {
         _state = State.Inactive;
         gameObject.SetActive(false);
     }
-
-    //private void OnCollisionEnter(Collision other)
-    //{
-    //    if (other.gameObject.TryGetComponent<Base>(out _))
-    //    {
-    //        gameObject.SetActive(false);
-    //    }
-    //}
 
     public void Spawn(Vector3 position)
     {

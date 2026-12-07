@@ -2,46 +2,34 @@ using UnityEngine;
 
 public class ResourcesSpawner : MonoBehaviour
 {
-    [SerializeField] private PoolOfResources _poolOfResources;
     [SerializeField] private CooldownService _cooldownService;
     [SerializeField] private float _spawnPositionRadius;
 
-    private void Awake()
-    {
-        _poolOfResources.Create();
-    }
+    private PoolOfResources _poolOfResources;
 
     private void Update()
     {
         Spawning();
     }
 
+    public void Init(PoolOfResources poolOfResources)
+    {
+        _poolOfResources = poolOfResources;
+    }
+
     private void Spawning()
     {
-        if (_poolOfResources.Resources == null || !_cooldownService.IsCooldownEnded)
+        if (!_cooldownService.IsCooldownEnded)
         {
             return;
         }
 
-        for (int i = 0; i < _poolOfResources.Resources.Length; i++)
-        {
-            if (_poolOfResources.Resources[i].IsInactive == false)
-            {
-                continue;
-            }
+        Vector3 randomPosition = transform.position + new Vector3(
+        Random.Range(-_spawnPositionRadius, _spawnPositionRadius),
+        0f,
+        Random.Range(-_spawnPositionRadius, _spawnPositionRadius));
 
-            Resource resource = _poolOfResources.Get(i);
-
-            Vector3 randomPosition = transform.position + new Vector3(
-            Random.Range(-_spawnPositionRadius, _spawnPositionRadius),
-            0f,
-            Random.Range(-_spawnPositionRadius, _spawnPositionRadius));
-
-            resource.Spawn(randomPosition);
-
-            _cooldownService.Launch();
-
-            return;
-        }
+        _poolOfResources.Get().Spawn(randomPosition);
+        _cooldownService.Launch();
     }
 }

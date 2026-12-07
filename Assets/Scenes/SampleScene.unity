@@ -153,6 +153,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
   _holdPoint: {fileID: 290171574}
+  _mover:
+    _moveSpeed: 7
 --- !u!23 &290171572
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -643,9 +645,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20048885b426cb54a9e5d6a118bbe918, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourcesSpawner
-  _poolOfResources:
-    _resourcePrefab: {fileID: 4429426262755797751, guid: c76deaaabad5ad54e82237c3c49d5a45, type: 3}
-    _size: 10
   _cooldownService:
     _cooldownInSeconds: 8
   _spawnPositionRadius: 50
@@ -881,6 +880,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bootstrap
   _base: {fileID: 1466021641}
   _baseStatsView: {fileID: 1466021640}
+  _poolOfResources:
+    _resourcePrefab: {fileID: 4429426262755797751, guid: c76deaaabad5ad54e82237c3c49d5a45, type: 3}
+  _resourceSpawner: {fileID: 444469018}
 --- !u!4 &845760899
 Transform:
   m_ObjectHideFlags: 0
@@ -1102,6 +1104,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
   _holdPoint: {fileID: 1111062580}
+  _mover:
+    _moveSpeed: 7
 --- !u!23 &1111062578
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1257,6 +1261,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
   _holdPoint: {fileID: 1263074837}
+  _mover:
+    _moveSpeed: 7
 --- !u!23 &1263074835
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1425,9 +1431,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Base
   _scanner:
+    _targetMask:
+      serializedVersion: 2
+      m_Bits: 256
     _radius: 100
   _unitManager:
-    _unitMoveSpeed: 3
     _units:
     - {fileID: 1263074833}
     - {fileID: 1111062576}
