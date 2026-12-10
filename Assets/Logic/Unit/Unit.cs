@@ -67,17 +67,20 @@ public class Unit : MonoBehaviour
         return GetComponentInChildren<Resource>();
     }
 
-    public void Drop()
+    public Resource Drop()
     {
         if (_carriedResource == null)
         {
-            return;
+            return null;
         }
 
-        _carriedResource.Release();
-        _carriedResource = null;
+        Resource resource = _carriedResource;
 
+        resource.Release();
+        _carriedResource = null;
         _targetToMove = transform.position;
         FinishWork();
+
+        return resource;
     }
 }

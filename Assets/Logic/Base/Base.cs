@@ -6,6 +6,8 @@ public class Base : MonoBehaviour
     [SerializeField] private Scanner _scanner;
     [SerializeField] private UnitManager _unitManager;
 
+    [SerializeField] private float _scanDelay = 8f;
+
     private PoolOfResources _poolOfResources;
 
     public BaseStats BaseStats { get; private set; } = new BaseStats();
@@ -27,7 +29,7 @@ public class Base : MonoBehaviour
         if (unit.HasResource() == true)
         {
             BaseStats.AddResource();
-            unit.Drop();
+            _poolOfResources.Put(unit.Drop());
         }
     }
 
@@ -38,8 +40,8 @@ public class Base : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForEndOfFrame();
-            _scanner.Scanning(transform, _poolOfResources);
+            yield return new WaitForSeconds(_scanDelay);
+            _scanner.Scanning(transform);
             _unitManager.DistributeWork(_scanner);
         }
     }

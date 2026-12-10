@@ -8,29 +8,23 @@ public class PoolOfResources
 {
     [SerializeField] private Resource _resourcePrefab;
 
-    private List<Resource> _resources = new List<Resource>();
-    private Dictionary<Collider, Resource> _resourcesByCollider = new Dictionary<Collider, Resource>();
+    private HashSet<Resource> _resources = new HashSet<Resource>();
 
     public Resource Get()
     {
         foreach (Resource resource in _resources)
         {
-            if (resource.IsInactive)
-                return resource;
+            _resources.Remove(resource);
+
+            return resource;
         }
 
         return Create();
     }
 
-    private Resource Create()
-    {
-        Resource resource = Object.Instantiate(_resourcePrefab);
-
+    public void Put(Resource resource) =>
         _resources.Add(resource);
-        _resourcesByCollider.Add(resource.Collider, resource);
 
-        return resource;
-    }
-
-    public Resource GetByCollider(Collider collider) => _resourcesByCollider[collider];
+    private Resource Create() =>
+        Object.Instantiate(_resourcePrefab);
 }

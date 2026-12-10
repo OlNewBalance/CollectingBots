@@ -13,7 +13,7 @@ public class Scanner
 
     public IReadOnlyList<Resource> FoundResources => _foundResources;
 
-    public void Scanning(Transform transform, PoolOfResources poolOfResources)
+    public void Scanning(Transform transform)
     {
         _foundResources.Clear();
 
@@ -23,7 +23,7 @@ public class Scanner
         {
             if (_colliders[i])
             {
-                _foundResources.Add(poolOfResources.GetByCollider(_colliders[i]));
+                _foundResources.Add(_colliders[i].GetComponent<Resource>());
             }
         }
     }
