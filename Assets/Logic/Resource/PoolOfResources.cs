@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -12,14 +13,8 @@ public class PoolOfResources
 
     public Resource Get()
     {
-        foreach (Resource resource in _resources)
-        {
-            _resources.Remove(resource);
-
-            return resource;
-        }
-
-        return Create();
+        Resource resource = _resources.FirstOrDefault();
+        return resource != null && _resources.Remove(resource) ? resource : Create();
     }
 
     public void Put(Resource resource) =>
